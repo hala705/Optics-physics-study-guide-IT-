@@ -1,0 +1,732 @@
+
+<h2 class="sr-only">PHYS102 Optics interactive study guide with topics, explanations, and quizzes</h2>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  --color-background-base: #050505;
+  --color-background-primary: #0a0a0c;
+  --color-background-secondary: #13131a;
+  --color-background-tertiary: #1c1c26;
+  
+  --color-background-info: rgba(56, 189, 248, 0.1);
+  --color-background-success: rgba(16, 185, 129, 0.1);
+  --color-background-danger: rgba(244, 63, 94, 0.1);
+  --color-background-warning: rgba(245, 158, 11, 0.1);
+  
+  --color-border-secondary: #272732;
+  --color-border-tertiary: #1f1f28;
+  --color-border-info: #38bdf8;
+  --color-border-success: #10b981;
+  --color-border-danger: #f43f5e;
+  
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-info: #7dd3fc;
+  --color-text-success: #6ee7b7;
+  --color-text-danger: #fda4af;
+  --color-text-warning: #fcd34d;
+  
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  font-family: var(--font-sans); 
+  background-color: var(--color-background-base); 
+  color: var(--color-text-primary); 
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56,189,248,0.05) 0%, rgba(0,0,0,0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.05) 0%, rgba(0,0,0,0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.main-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem; justify-content: center; }
+.nav-btn { 
+  padding: 10px 20px; 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: 30px; 
+  background: rgba(25, 25, 35, 0.4); 
+  color: var(--color-text-secondary); 
+  cursor: pointer; 
+  font-size: 14px; 
+  font-weight: 500;
+  font-family: var(--font-sans);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.nav-btn:hover { 
+  background: rgba(40, 40, 55, 0.6); 
+  color: var(--color-text-primary); 
+  transform: translateY(-2px);
+}
+.nav-btn.active { 
+  background: var(--color-background-info); 
+  color: var(--color-text-primary); 
+  border-color: var(--color-border-info); 
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.section { display: none; animation: fadeIn 0.4s ease-out; }
+.section.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card { 
+  background: rgba(20, 20, 28, 0.6); 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  border-radius: var(--border-radius-lg); 
+  padding: 1.75rem; 
+  margin-bottom: 1.5rem; 
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 2rem; }
+.topic-card { 
+  background: linear-gradient(145deg, rgba(30,30,40,0.6), rgba(20,20,28,0.4)); 
+  border: 1px solid var(--color-border-tertiary); 
+  border-radius: var(--border-radius-lg); 
+  padding: 1.5rem; 
+  cursor: pointer; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(8px);
+}
+.topic-card:hover { 
+  border-color: rgba(56, 189, 248, 0.4); 
+  transform: translateY(-4px) scale(1.02); 
+  box-shadow: 0 12px 24px -8px rgba(56, 189, 248, 0.15); 
+  background: linear-gradient(145deg, rgba(40,40,50,0.6), rgba(56, 189, 248, 0.05)); 
+}
+.topic-card .icon { font-size: 32px; margin-bottom: 12px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.topic-card .title { font-size: 16px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+.topic-card .sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.4; }
+
+.formula-box { 
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(56, 189, 248, 0.01)); 
+  border-left: 3px solid var(--color-border-info); 
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; 
+  padding: 1.25rem 1.5rem; 
+  margin: 1.25rem 0; 
+  font-size: 16px; 
+  color: var(--color-text-info); 
+  font-family: var(--font-mono); 
+  letter-spacing: 0.5px;
+}
+
+.key-point { 
+  position: relative;
+  padding-left: 1.5rem; 
+  margin: 1rem 0; 
+  font-size: 15px; 
+  color: var(--color-text-secondary); 
+  line-height: 1.7; 
+}
+.key-point::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border-info);
+  box-shadow: 0 0 8px var(--color-border-info);
+}
+.key-point strong { color: var(--color-text-primary); font-weight: 600; }
+
+.quiz-q { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.25rem; line-height: 1.5; }
+.quiz-opts { display: flex; flex-direction: column; gap: 12px; }
+.opt-btn { 
+  text-align: left; 
+  padding: 16px 20px; 
+  border: 1px solid var(--color-border-secondary); 
+  border-radius: var(--border-radius-md); 
+  background: rgba(20, 20, 28, 0.4); 
+  color: var(--color-text-primary); 
+  cursor: pointer; 
+  font-size: 15px; 
+  font-family: var(--font-sans);
+  transition: all 0.2s ease; 
+}
+.opt-btn:hover:not(:disabled) { 
+  background: var(--color-background-tertiary); 
+  border-color: rgba(255,255,255,0.1); 
+  transform: translateX(4px);
+}
+.opt-btn.correct { 
+  background: var(--color-background-success); 
+  border-color: var(--color-border-success); 
+  color: var(--color-text-success); 
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+}
+.opt-btn.wrong { 
+  background: var(--color-background-danger); 
+  border-color: var(--color-border-danger); 
+  color: var(--color-text-danger); 
+}
+
+.feedback { margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: var(--border-radius-md); font-size: 15px; line-height: 1.6; animation: fadeIn 0.3s; }
+.feedback.correct { background: var(--color-background-success); color: var(--color-text-success); border: 1px solid rgba(16, 185, 129, 0.2); }
+.feedback.wrong { background: var(--color-background-danger); color: var(--color-text-danger); border: 1px solid rgba(244, 63, 94, 0.2); }
+
+.score-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 2rem; background: rgba(20,20,28,0.4); padding: 1.25rem 1.5rem; border-radius: var(--border-radius-lg); border: 1px solid rgba(255,255,255,0.03); }
+.score-num { font-size: 28px; font-weight: 600; color: var(--color-text-primary); line-height: 1; }
+.score-label { font-size: 13px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; font-weight: 500; }
+.progress { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); border-radius: 4px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px rgba(56,189,248,0.5); }
+
+.btn-row { display: flex; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+h3 { font-size: 20px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 1rem; letter-spacing: -0.5px; }
+p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: var(--color-background-warning); color: var(--color-text-warning); margin-right: 6px; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; margin-top: 1rem; border-radius: var(--border-radius-md); overflow: hidden; border: 1px solid var(--color-border-tertiary); }
+td, th { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--color-border-tertiary); }
+tr:last-child td { border-bottom: none; }
+th { background: rgba(255,255,255,0.02); font-weight: 600; color: var(--color-text-primary); text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+td { color: var(--color-text-secondary); }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.diagram { background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md); padding: 1.5rem; margin: 1rem 0; text-align: center; font-size: 14px; color: var(--color-text-secondary); border: 1px dashed rgba(255,255,255,0.1); }
+
+.page-header { margin-bottom: 2.5rem; text-align: center; }
+.page-title { font-size: 42px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 8px; letter-spacing: -1px; background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.page-subtitle { font-size: 16px; color: var(--color-text-secondary); font-weight: 400; letter-spacing: 0.5px; }
+</style>
+
+<div class="main-container">
+
+<div class="page-header">
+  <div class="page-title">PHYS102 — Optics study guide</div>
+  <div class="page-subtitle">Minia University · Final exam preparation</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-btn" onclick="showSection('ch1a')">Ch.1A — Nature of light</button>
+  <button class="nav-btn" onclick="showSection('ch1b')">Ch.1B — Reflection & refraction</button>
+  <button class="nav-btn" onclick="showSection('ch1c')">Ch.1C — Snell's law & TIR</button>
+  <button class="nav-btn" onclick="showSection('ch2a')">Ch.2A — Mirrors</button>
+  <button class="nav-btn" onclick="showSection('ch2b')">Ch.2B — Lenses & eye</button>
+  <button class="nav-btn" onclick="showSection('quiz')">Practice quiz</button>
+  <button class="nav-btn" onclick="showSection('formulas')">Formula sheet</button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section active" id="s-overview">
+  <div class="card">
+    <h3>What you need to master for the final exam</h3>
+    <p>This course covers two chapters. Here is every major topic you must know:</p>
+  </div>
+  <div class="topic-grid">
+    <div class="topic-card" onclick="showSection('ch1a'); setNav('ch1a')">
+      <div class="icon">💡</div>
+      <div class="title">Nature of light</div>
+      <div class="sub">Wave vs particle, EM spectrum, history</div>
+    </div>
+    <div class="topic-card" onclick="showSection('ch1b'); setNav('ch1b')">
+      <div class="icon">↗</div>
+      <div class="title">Reflection & refraction</div>
+      <div class="sub">Laws, index n, Huygens, Fermat</div>
+    </div>
+    <div class="topic-card" onclick="showSection('ch1c'); setNav('ch1c')">
+      <div class="icon">🔵</div>
+      <div class="title">Snell's law & TIR</div>
+      <div class="sub">Critical angle, fiber optics, mirage</div>
+    </div>
+    <div class="topic-card" onclick="showSection('ch2a'); setNav('ch2a')">
+      <div class="icon">🪞</div>
+      <div class="title">Mirrors</div>
+      <div class="sub">Plane, concave, convex, mirror eq.</div>
+    </div>
+    <div class="topic-card" onclick="showSection('ch2b'); setNav('ch2b')">
+      <div class="icon">👁</div>
+      <div class="title">Lenses & the eye</div>
+      <div class="sub">Convex, concave, eye diseases</div>
+    </div>
+    <div class="topic-card" onclick="showSection('quiz'); setNav('quiz')">
+      <div class="icon">✏</div>
+      <div class="title">Practice quiz</div>
+      <div class="sub">20 exam-style questions</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Exam tips</h3>
+    <div class="key-point">Always draw a ray diagram before applying any formula — it tells you the sign of s, s', f, and r.</div>
+    <div class="key-point">For mirrors: real objects and real images are in FRONT (positive). Virtual images are BEHIND (negative for convex).</div>
+    <div class="key-point">For Snell's law: light bending toward normal → going into denser medium. Away from normal → less dense medium.</div>
+    <div class="key-point">Total internal reflection only occurs when going from HIGH n to LOW n and angle &gt; critical angle.</div>
+    <div class="key-point">Memorise E = hf, n = C/V, n₁sinθ₁ = n₂sinθ₂, and 1/s' + 1/s = 1/f = 2/r.</div>
+  </div>
+</div>
+
+<!-- CH1A -->
+<div class="section" id="s-ch1a">
+  <div class="card">
+    <h3>Chapter 1A — The nature of light</h3>
+    <p>Optics is the branch of physics studying light's behaviour, properties, and interactions with matter. It has two branches:</p>
+    <div class="key-point"><strong>Geometrical optics</strong> — treats light as rays in straight lines. Used for mirrors, lenses, prisms.</div>
+    <div class="key-point"><strong>Physical optics</strong> — treats light as a wave. Explains interference, diffraction, polarisation.</div>
+  </div>
+  <div class="card">
+    <h3>Historical development — know the scientists</h3>
+    <table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Newton</td><td>17th c.</td><td>Particle (corpuscle) theory of light</td></tr>
+      <tr><td>Huygens</td><td>17th c.</td><td>Wave theory — wavelets principle</td></tr>
+      <tr><td>Young</td><td>1801</td><td>Proved wave nature (double slit)</td></tr>
+      <tr><td>Maxwell</td><td>1873</td><td>Light = EM wave, C = 1/√(ε₀μ₀) = 3×10⁸ m/s</td></tr>
+      <tr><td>Hertz</td><td>1887</td><td>Proved EM waves experimentally</td></tr>
+      <tr><td>Planck</td><td>1900</td><td>Quantisation of light energy</td></tr>
+      <tr><td>Einstein</td><td>1905</td><td>Photon theory, E = hf</td></tr>
+      <tr><td>de Broglie</td><td>1924</td><td>Wave-particle duality of matter</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Dual nature of light — key equations</h3>
+    <div class="formula-box">E = hf = hc/λ = Pc</div>
+    <div class="formula-box">P = h/λ = h/mv</div>
+    <div class="formula-box">f = E/h &nbsp;&nbsp;&nbsp; λ = h/p</div>
+    <div class="formula-box">h = 6.63 × 10⁻³⁴ J·s (Planck's constant)</div>
+    <div class="key-point">Light behaves as a WAVE in interference and diffraction. It behaves as a PARTICLE (photon) in photoelectric effect and Compton scattering.</div>
+  </div>
+  <div class="card">
+    <h3>EM spectrum — sunlight components</h3>
+    <div class="key-point">Visible light: wavelength 0.4 – 0.8 μm (400–700 nm)</div>
+    <div class="key-point">Ultraviolet: λ &lt; 0.4 μm</div>
+    <div class="key-point">Infrared: λ &gt; 0.8 μm</div>
+    <div class="key-point">Full EM spectrum: 10⁻¹⁴ to 10¹⁴ m wavelength; 10² to 10²³ Hz frequency</div>
+    <p style="margin-top:0.5rem;">Visible colours (low to high frequency): <span style="color:#c00;">Red</span> → Orange → Yellow → Green → Blue → <span style="color:#609;">Violet</span></p>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="showSection('quiz'); setNav('quiz'); startTopicQuiz('ch1a')">Quiz me on this topic ↗</button>
+    <button class="nav-btn" onclick="showSection('ch1b'); setNav('ch1b')">Next topic →</button>
+  </div>
+</div>
+
+<!-- CH1B -->
+<div class="section" id="s-ch1b">
+  <div class="card">
+    <h3>Chapter 1B — Reflection and refraction</h3>
+    <p>When light hits an interface between two transparent media, four things can happen: reflection, scattering, refraction (transmission), or absorption.</p>
+  </div>
+  <div class="card">
+    <h3>Law of reflection</h3>
+    <div class="formula-box">θᵢ = θᵣ &nbsp;&nbsp; (angle of incidence = angle of reflection)</div>
+    <div class="key-point">The incident ray, reflected ray, and normal all lie in the same plane.</div>
+    <div class="key-point">Smooth surface → specular (mirror) reflection. Rough surface → diffuse reflection.</div>
+    <div class="key-point">Wet road at night: smooth water surface reflects headlights AWAY from you → harder to see. Dry rough road reflects light BACK → easier to see.</div>
+  </div>
+  <div class="card">
+    <h3>Index of refraction</h3>
+    <div class="formula-box">n = C / V</div>
+    <p>where C = 3×10⁸ m/s (speed of light in vacuum), V = speed of light in the medium. n ≥ 1 always.</p>
+    <div class="key-point">Higher n → denser/harder material → slower light</div>
+    <div class="key-point">Diamond n = 2.42 (very high), Glass n ≈ 1.52, Water n = 1.33, Air n ≈ 1.0003</div>
+  </div>
+  <div class="card">
+    <h3>Wavelength and refractive index</h3>
+    <div class="formula-box">n = λ / λₙ &nbsp;&nbsp;&nbsp; n₁λ₁ = n₂λ₂</div>
+    <div class="key-point">When light goes from one medium to another, FREQUENCY stays the same, but WAVELENGTH changes.</div>
+    <div class="key-point">f₁ = f₂ always. The wavelength gets shorter in denser media.</div>
+  </div>
+  <div class="card">
+    <h3>Refraction — bending direction</h3>
+    <div class="key-point">Light going from LOW n → HIGH n (e.g. air → glass): bends TOWARD the normal (θ₂ &lt; θ₁)</div>
+    <div class="key-point">Light going from HIGH n → LOW n (e.g. glass → air): bends AWAY from normal (θ₂ &gt; θ₁)</div>
+    <div class="key-point">Huygens' principle: every point on a wavefront acts as a source of secondary spherical wavelets. The new wavefront is tangent to all these wavelets.</div>
+    <div class="key-point">Fermat's principle: light travels the path that requires the LEAST time between two points.</div>
+  </div>
+  <div class="card">
+    <h3>Dispersion</h3>
+    <p>Dispersion occurs when white light refracts through a prism and separates into its component colours. This happens because n depends on wavelength — violet bends most, red least (n is inversely proportional to wavelength).</p>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="showSection('quiz'); setNav('quiz'); startTopicQuiz('ch1b')">Quiz me on this topic ↗</button>
+    <button class="nav-btn" onclick="showSection('ch1c'); setNav('ch1c')">Next topic →</button>
+  </div>
+</div>
+
+<!-- CH1C -->
+<div class="section" id="s-ch1c">
+  <div class="card">
+    <h3>Chapter 1C — Snell's law, critical angle, and total internal reflection</h3>
+  </div>
+  <div class="card">
+    <h3>Snell's law</h3>
+    <div class="formula-box">n₁ sin θ₁ = n₂ sin θ₂</div>
+    <div class="key-point">n₁ and θ₁ are for the medium where the incident ray is. n₂ and θ₂ are for the medium the light enters.</div>
+    <div class="key-point">The relative refractive index: n = n₂/n₁ = sin θ₁ / sin θ₂</div>
+  </div>
+  <div class="card">
+    <h3>Worked example — Snell's law</h3>
+    <p>Light passes from air into glass (n = 1.49) at an angle of incidence of 52°. Find the refraction angle.</p>
+    <div class="formula-box">sin θ₂ = sin θ₁ / n = sin 52° / 1.49 = 0.788 / 1.49 = 0.529</div>
+    <div class="formula-box">θ₂ = sin⁻¹(0.529) ≈ 31.9°</div>
+  </div>
+  <div class="card">
+    <h3>Critical angle and total internal reflection (TIR)</h3>
+    <div class="formula-box">sin θ꜀ = nᵣ / nᵢ &nbsp;&nbsp; (where nᵢ &gt; nᵣ)</div>
+    <div class="key-point">TIR only occurs when light travels from a DENSER to a LESS DENSE medium (high n → low n)</div>
+    <div class="key-point">If the incident angle &gt; critical angle θ꜀, the ray is TOTALLY reflected — no refraction occurs</div>
+    <div class="key-point">At exactly θ꜀, the refracted ray travels along the interface (θ₂ = 90°)</div>
+    <table>
+      <tr><th>Material</th><th>n</th><th>Critical angle (in air)</th></tr>
+      <tr><td>Glass</td><td>1.52</td><td>sin⁻¹(1/1.52) = 41.1°</td></tr>
+      <tr><td>Water</td><td>1.33</td><td>sin⁻¹(1/1.33) = 48.8°</td></tr>
+      <tr><td>Diamond</td><td>2.42</td><td>sin⁻¹(1/2.42) = 24.4°</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Applications of TIR</h3>
+    <div class="key-point">Optical fiber cables — light stays inside the fiber through repeated TIR. Used for internet, medical endoscopes.</div>
+    <div class="key-point">Medical telescopes (endoscopes) — light travels in straight lines even through curved tubes.</div>
+    <div class="key-point">Dancing fountains — TIR keeps light inside the water jet.</div>
+    <div class="key-point">Mirage — hot air near ground has lower n, bending light upward → appears like water on road. This is due to the effect of heat on the refractive index, causing gradual refraction (not sudden TIR).</div>
+    <div class="key-point">Diamonds sparkle because their very small critical angle (24.4°) means most internal rays undergo TIR.</div>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="showSection('quiz'); setNav('quiz'); startTopicQuiz('ch1c')">Quiz me on this topic ↗</button>
+    <button class="nav-btn" onclick="showSection('ch2a'); setNav('ch2a')">Next topic →</button>
+  </div>
+</div>
+
+<!-- CH2A -->
+<div class="section" id="s-ch2a">
+  <div class="card">
+    <h3>Chapter 2A — Mirrors</h3>
+    <p>Plane and spherical mirrors form images using reflection. Sign conventions are critical for correct answers.</p>
+  </div>
+  <div class="card">
+    <h3>Sign conventions for mirrors</h3>
+    <table>
+      <tr><th>Quantity</th><th>Positive (+)</th><th>Negative (−)</th></tr>
+      <tr><td>Object distance s</td><td>In front of mirror (real object)</td><td>Behind mirror (virtual)</td></tr>
+      <tr><td>Image distance s'</td><td>In front of mirror (real image)</td><td>Behind mirror (virtual image)</td></tr>
+      <tr><td>Focal length f</td><td>Concave mirror</td><td>Convex mirror</td></tr>
+      <tr><td>Radius r</td><td>Concave mirror</td><td>Convex mirror</td></tr>
+      <tr><td>Magnification m</td><td>Upright image</td><td>Inverted image</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Mirror equations</h3>
+    <div class="formula-box">1/s' + 1/s = 1/f = 2/r</div>
+    <div class="formula-box">m = −s'/s = h'/h</div>
+    <div class="key-point">|m| &gt; 1 → image is magnified. |m| &lt; 1 → image is diminished. m = −1 → same size, inverted.</div>
+    <div class="key-point">r = 2f always (radius of curvature = twice focal length)</div>
+  </div>
+  <div class="card">
+    <h3>Plane mirror image properties</h3>
+    <div class="key-point">Image is VIRTUAL, UPRIGHT, and UNMAGNIFIED (same size)</div>
+    <div class="key-point">Image distance behind mirror = object distance in front</div>
+    <div class="key-point">Image has apparent left-right reversal</div>
+  </div>
+  <div class="card">
+    <h3>Concave mirror — image summary</h3>
+    <table>
+      <tr><th>Object position</th><th>Image type</th><th>Size</th><th>Orientation</th></tr>
+      <tr><td>Beyond C (s &gt; 2f)</td><td>Real</td><td>Diminished</td><td>Inverted</td></tr>
+      <tr><td>At C (s = 2f)</td><td>Real</td><td>Same size</td><td>Inverted</td></tr>
+      <tr><td>Between C and F</td><td>Real</td><td>Magnified</td><td>Inverted</td></tr>
+      <tr><td>At F (s = f)</td><td>At infinity</td><td>—</td><td>—</td></tr>
+      <tr><td>Inside F (s &lt; f)</td><td>Virtual</td><td>Magnified</td><td>Upright</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Convex mirror — always virtual, upright, diminished</h3>
+    <div class="key-point">A convex mirror ALWAYS produces a virtual, upright, and smaller image regardless of object position.</div>
+    <div class="key-point">Uses: car side mirrors, security mirrors in shops, road corner mirrors, ceiling dome mirrors.</div>
+    <div class="key-point">Concave mirror uses: shaving/makeup mirrors (object inside F), headlights, solar ovens, dentist mirrors, telescopes.</div>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="showSection('quiz'); setNav('quiz'); startTopicQuiz('ch2a')">Quiz me on this topic ↗</button>
+    <button class="nav-btn" onclick="showSection('ch2b'); setNav('ch2b')">Next topic →</button>
+  </div>
+</div>
+
+<!-- CH2B -->
+<div class="section" id="s-ch2b">
+  <div class="card">
+    <h3>Chapter 2B — Lenses and the human eye</h3>
+  </div>
+  <div class="card">
+    <h3>Lens types</h3>
+    <div class="key-point">Convex (converging) lens: thicker in the middle. Focal length is positive. Converges parallel rays to a real focus.</div>
+    <div class="key-point">Concave (diverging) lens: thinner in the middle. Focal length is negative. Diverges rays — virtual focus.</div>
+  </div>
+  <div class="card">
+    <h3>Convex lens image summary</h3>
+    <table>
+      <tr><th>Object distance</th><th>Image type</th><th>Size</th><th>Use</th></tr>
+      <tr><td>u = ∞</td><td>Real, inverted</td><td>Diminished</td><td>Telescope objective</td></tr>
+      <tr><td>u &gt; 2f</td><td>Real, inverted</td><td>Diminished</td><td>Camera, eye</td></tr>
+      <tr><td>u = 2f</td><td>Real, inverted</td><td>Same size</td><td>Photocopier</td></tr>
+      <tr><td>f &lt; u &lt; 2f</td><td>Real, inverted</td><td>Magnified</td><td>Projector, enlarger</td></tr>
+      <tr><td>u = f</td><td>Virtual, upright</td><td>Magnified (∞)</td><td>Spotlight</td></tr>
+      <tr><td>u &lt; f</td><td>Virtual, upright</td><td>Magnified</td><td>Magnifying glass</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Eye diseases and correction</h3>
+    <table>
+      <tr><th>Condition</th><th>Problem</th><th>Correction lens</th></tr>
+      <tr><td>Emmetropia</td><td>Normal eye — no defect</td><td>None needed</td></tr>
+      <tr><td>Myopia (nearsightedness)</td><td>Eyeball too long — image forms in FRONT of retina. Blurry far vision.</td><td>Concave lens (negative prescription)</td></tr>
+      <tr><td>Hyperopia (farsightedness)</td><td>Eyeball too short — image forms BEHIND retina. Blurry near vision.</td><td>Convex lens (positive prescription)</td></tr>
+      <tr><td>Astigmatism</td><td>Cornea not uniformly curved — multiple focal points. Blurry at all distances.</td><td>Cylindrical lens</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Lens aberrations</h3>
+    <div class="key-point">Spherical aberration — rays far from optical axis focus at a different point than paraxial rays. Causes blurring.</div>
+    <div class="key-point">Chromatic aberration — different wavelengths (colours) refract differently, focusing at different points. Corrected with achromatic doublet lens (combining convex + concave lens).</div>
+  </div>
+  <div class="card">
+    <h3>Optical instruments</h3>
+    <div class="key-point">Simple magnifier (magnifying glass) — convex lens, object inside F. Image: virtual, upright, magnified.</div>
+    <div class="key-point">Light microscope — objective lens (short f, real magnified image) + ocular/eye lens (long f, acts as magnifier). Final image: virtual, magnified.</div>
+    <div class="key-point">Electron microscope — uses electrons instead of light. Magnifies up to 1 million times. More complex than light microscope.</div>
+    <div class="key-point">Camera — convex lens, object at u &gt; 2f. Image: real, inverted, diminished on film/sensor.</div>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="showSection('quiz'); setNav('quiz')">Take the full quiz ↗</button>
+    <button class="nav-btn" onclick="showSection('formulas'); setNav('formulas')">View formula sheet →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="s-quiz">
+  <div class="score-bar">
+    <div>
+      <div class="score-num" id="score-display">0 / 0</div>
+      <div class="score-label">correct answers</div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <div style="font-size:13px; color:var(--color-text-secondary);" id="q-counter">Question 0 of 20</div>
+  </div>
+  <div class="card" id="quiz-card">
+    <div class="quiz-q" id="q-text">Loading question...</div>
+    <div class="quiz-opts" id="q-opts"></div>
+    <div class="feedback" id="q-feedback" style="display:none;"></div>
+    <div class="btn-row" id="q-next-row" style="display:none;">
+      <button class="nav-btn" onclick="nextQ()">Next question →</button>
+      <button class="nav-btn" onclick="sendPrompt('Can you explain this optics concept in more detail?')">Ask Claude to explain ↗</button>
+    </div>
+  </div>
+  <div id="quiz-done" style="display:none;">
+    <div class="card">
+      <h3>Quiz complete!</h3>
+      <div id="final-score" style="font-size:22px; font-weight:500; margin:1rem 0;"></div>
+      <p>Keep studying any topics where you got answers wrong.</p>
+      <div class="btn-row">
+        <button class="nav-btn" onclick="restartQuiz()">Restart quiz</button>
+        <button class="nav-btn" onclick="sendPrompt('Give me harder numerical problems on mirrors and lenses for PHYS102 exam practice')">Get harder problems ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAS -->
+<div class="section" id="s-formulas">
+  <div class="card">
+    <h3>Complete formula sheet — PHYS102 Optics</h3>
+    <p style="color:var(--color-text-secondary); font-size:13px;">Memorise all of these for the final exam.</p>
+  </div>
+  <div class="card">
+    <h3>Chapter 1 — Light fundamentals</h3>
+    <div class="formula-box">Speed of light: C = 3 × 10⁸ m/s = 1/√(ε₀μ₀)</div>
+    <div class="formula-box">Photon energy: E = hf = hc/λ = Pc</div>
+    <div class="formula-box">Photon momentum: P = h/λ = h/mv</div>
+    <div class="formula-box">de Broglie wavelength: λ = h/p = h/mv</div>
+    <div class="formula-box">Frequency: f = E/h = c/λ</div>
+    <div class="formula-box">Planck constant: h = 6.63 × 10⁻³⁴ J·s</div>
+  </div>
+  <div class="card">
+    <h3>Chapter 1 — Reflection & refraction</h3>
+    <div class="formula-box">Law of reflection: θᵢ = θᵣ</div>
+    <div class="formula-box">Refractive index: n = C/V</div>
+    <div class="formula-box">Snell's law: n₁ sin θ₁ = n₂ sin θ₂</div>
+    <div class="formula-box">Wavelength relation: n₁λ₁ = n₂λ₂ → n = λ₀/λₙ</div>
+    <div class="formula-box">Critical angle: sin θ꜀ = nᵣ/nᵢ (nᵢ > nᵣ)</div>
+  </div>
+  <div class="card">
+    <h3>Chapter 2 — Mirrors</h3>
+    <div class="formula-box">Mirror equation: 1/s' + 1/s = 1/f = 2/r</div>
+    <div class="formula-box">Focal length: f = r/2</div>
+    <div class="formula-box">Magnification: m = −s'/s = h'/h</div>
+    <div class="formula-box">Real image: s' > 0 (in front). Virtual image: s' < 0 (behind)</div>
+    <div class="formula-box">Concave: f > 0, r > 0. Convex: f < 0, r < 0</div>
+  </div>
+  <div class="card">
+    <h3>Chapter 2 — Lenses (same form as mirror equation)</h3>
+    <div class="formula-box">Thin lens equation: 1/v + 1/u = 1/f</div>
+    <div class="formula-box">Magnification: m = v/u = h'/h</div>
+    <div class="formula-box">Convex lens: f > 0. Concave lens: f < 0</div>
+  </div>
+  <div class="btn-row">
+    <button class="nav-btn" onclick="sendPrompt('Give me a set of 5 numerical problems with solutions covering mirrors, lenses and Snell\'s law for PHYS102 exam practice')">Generate practice problems ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const questions = [
+  { q: "What is the correct formula for Snell's law?", opts: ["n₁cosθ₁ = n₂cosθ₂", "n₁sinθ₁ = n₂sinθ₂", "n₁tanθ₁ = n₂tanθ₂", "sinθ₁/sinθ₂ = n₁/n₂"], ans: 1, exp: "Snell's law states n₁sinθ₁ = n₂sinθ₂. Note that option D is the same equation rearranged incorrectly — the correct rearrangement is sinθ₁/sinθ₂ = n₂/n₁.", topic:"ch1c" },
+  { q: "Light travels from glass (n=1.52) to air (n=1.00). The critical angle is approximately:", opts: ["24.4°", "48.8°", "41.1°", "61.0°"], ans: 2, exp: "sin θ꜀ = nᵣ/nᵢ = 1.00/1.52 = 0.658. θ꜀ = sin⁻¹(0.658) ≈ 41.1°.", topic:"ch1c" },
+  { q: "Which scientist proved the wave nature of light experimentally in 1801?", opts: ["Newton", "Maxwell", "Thomas Young", "Hertz"], ans: 2, exp: "Thomas Young performed the famous double-slit experiment in 1801, demonstrating the wave nature of light through interference.", topic:"ch1a" },
+  { q: "A photon has a frequency of 6×10¹⁴ Hz. What is its energy? (h = 6.63×10⁻³⁴ J·s)", opts: ["3.98×10⁻¹⁹ J", "9.05×10⁻²⁰ J", "1.10×10⁻⁴⁸ J", "6.63×10⁻³⁴ J"], ans: 0, exp: "E = hf = 6.63×10⁻³⁴ × 6×10¹⁴ = 3.978×10⁻¹⁹ J ≈ 3.98×10⁻¹⁹ J.", topic:"ch1a" },
+  { q: "When light travels from air into water, its frequency:", opts: ["Increases", "Decreases", "Stays the same", "Doubles"], ans: 2, exp: "Frequency NEVER changes when light crosses a boundary. Only wavelength changes. This is a fundamental rule: f₁ = f₂.", topic:"ch1b" },
+  { q: "The index of refraction n = C/V. What does V represent?", opts: ["The frequency of light", "The speed of light in vacuum", "The speed of light in the medium", "The wavelength of light"], ans: 2, exp: "n = C/V where C = speed of light in vacuum (3×10⁸ m/s) and V = speed of light in that particular medium. Since n ≥ 1, V ≤ C always.", topic:"ch1b" },
+  { q: "A concave mirror has a radius of curvature of 20 cm. What is its focal length?", opts: ["40 cm", "20 cm", "10 cm", "5 cm"], ans: 2, exp: "f = r/2 = 20/2 = 10 cm. The focal length is always half the radius of curvature.", topic:"ch2a" },
+  { q: "An object is placed 30 cm from a concave mirror of focal length 10 cm. Where is the image?", opts: ["15 cm in front", "15 cm behind", "5 cm in front", "At infinity"], ans: 0, exp: "1/s' + 1/s = 1/f → 1/s' = 1/10 − 1/30 = 3/30 − 1/30 = 2/30. So s' = 15 cm (positive = real image in front).", topic:"ch2a" },
+  { q: "A convex mirror ALWAYS produces an image that is:", opts: ["Real, inverted, and magnified", "Virtual, upright, and diminished", "Real, upright, and same size", "Virtual, inverted, and magnified"], ans: 1, exp: "A convex mirror always forms a virtual, upright, and smaller (diminished) image — regardless of where the object is. This is why it's used in car side mirrors and shop security mirrors.", topic:"ch2a" },
+  { q: "Which of these is NOT an application of total internal reflection?", opts: ["Optical fiber cables", "Medical endoscopes", "Dispersion in a prism", "Dancing fountains"], ans: 2, exp: "Dispersion in a prism is caused by REFRACTION (different n for different wavelengths), NOT total internal reflection. TIR is used in optical fibers, endoscopes, and fountains.", topic:"ch1c" },
+  { q: "The magnification formula for a mirror is m = −s'/s. If m = +2, the image is:", opts: ["Real and inverted, twice as large", "Virtual and upright, twice as large", "Real and upright, half as large", "Virtual and inverted, twice as large"], ans: 1, exp: "Positive magnification (m > 0) means the image is UPRIGHT. m = +2 means the image is twice as large as the object. An upright, magnified image from a concave mirror is always virtual.", topic:"ch2a" },
+  { q: "In Huygens' wave theory, what are 'wavelets'?", opts: ["Small particles of light", "Secondary spherical waves from every point on a wavefront", "Photons with low energy", "Reflected waves from a surface"], ans: 1, exp: "Huygens' principle states that every point on a wavefront acts as a source of secondary spherical waves called wavelets. The new wavefront is tangent to all these wavelets.", topic:"ch1a" },
+  { q: "Which eye condition is corrected by a CONCAVE lens?", opts: ["Hyperopia (farsightedness)", "Myopia (nearsightedness)", "Astigmatism", "Emmetropia"], ans: 1, exp: "Myopia (nearsightedness) — the eyeball is too long, so the image forms in front of the retina. A concave (diverging) lens pushes the focal point back onto the retina.", topic:"ch2b" },
+  { q: "Maxwell calculated the speed of electromagnetic waves. Which formula did he use?", opts: ["C = λf", "C = 1/√(ε₀μ₀)", "C = hf/E", "C = n/V"], ans: 1, exp: "Maxwell's equation for the speed of light is C = 1/√(ε₀μ₀) where ε₀ is electric permittivity and μ₀ is magnetic permeability of free space. This gave C = 3×10⁸ m/s.", topic:"ch1a" },
+  { q: "Light hits a mirror surface at 80° to the mirror surface. The angle of incidence (to the normal) is:", opts: ["80°", "10°", "45°", "170°"], ans: 1, exp: "Angles of incidence are always measured from the NORMAL (perpendicular to surface), not from the surface itself. If the angle to the surface is 80°, the angle to the normal = 90° − 80° = 10°.", topic:"ch1b" },
+  { q: "Dispersion of white light through a prism occurs because:", opts: ["Different colours have different frequencies which all bend the same", "The refractive index depends on wavelength (colour)", "Total internal reflection separates the colours", "The prism absorbs some colours"], ans: 1, exp: "Dispersion occurs because the refractive index n depends on wavelength. Violet light (short λ) has higher n and bends more. Red light (long λ) has lower n and bends less.", topic:"ch1b" },
+  { q: "An object is 40 cm from a concave mirror with f = 20 cm. The magnification is:", opts: ["+1", "−1", "+2", "−2"], ans: 1, exp: "1/s' = 1/20 − 1/40 = 1/40. So s' = 40 cm. m = −s'/s = −40/40 = −1. The image is real, inverted, and the same size as the object.", topic:"ch2a" },
+  { q: "In a compound light microscope, which lens has the SHORTER focal length?", opts: ["The ocular (eye) lens", "The objective lens", "Both have equal focal length", "Neither — microscopes don't use focal lengths"], ans: 1, exp: "The OBJECTIVE lens has a short focal length — the object is placed just beyond its focal point, creating a real, magnified intermediate image. The ocular lens (long focal length) then acts as a magnifier.", topic:"ch2b" },
+  { q: "Which colour of light has the HIGHEST frequency in the visible spectrum?", opts: ["Red", "Green", "Yellow", "Violet"], ans: 3, exp: "In the visible spectrum, violet has the shortest wavelength (≈400 nm) and therefore the HIGHEST frequency. Red has the longest wavelength (≈700 nm) and lowest frequency.", topic:"ch1a" },
+  { q: "Total internal reflection requires that light travels from:", opts: ["Low n to high n at any angle", "High n to low n at angle less than critical angle", "High n to low n at angle greater than critical angle", "Low n to high n at angle greater than critical angle"], ans: 2, exp: "TIR requires two conditions: (1) light must go from HIGH n to LOW n medium, AND (2) the angle of incidence must be GREATER than the critical angle.", topic:"ch1c" }
+];
+
+let currentQ = 0, score = 0, answered = false, order = [];
+
+function shuffle(arr) { return [...arr].sort(()=>Math.random()-0.5); }
+
+function startQuiz() {
+  order = shuffle(questions.map((_,i)=>i));
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-done').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  loadQ();
+}
+
+function startTopicQuiz(t) {
+  order = shuffle(questions.map((_,i)=>i).filter(i=>questions[i].topic===t));
+  if(!order.length) order = shuffle(questions.map((_,i)=>i));
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-done').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  loadQ();
+}
+
+function loadQ() {
+  if(currentQ >= order.length) { showDone(); return; }
+  answered = false;
+  const qi = order[currentQ];
+  const q = questions[qi];
+  document.getElementById('q-text').textContent = (currentQ+1) + '. ' + q.q;
+  document.getElementById('q-counter').textContent = 'Question ' + (currentQ+1) + ' of ' + order.length;
+  document.getElementById('prog').style.width = Math.round((currentQ/order.length)*100)+'%';
+  document.getElementById('q-feedback').style.display = 'none';
+  document.getElementById('q-next-row').style.display = 'none';
+  const opts = document.getElementById('q-opts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = String.fromCharCode(65+i) + '. ' + opt;
+    b.onclick = () => checkAns(i, qi);
+    opts.appendChild(b);
+  });
+}
+
+function checkAns(chosen, qi) {
+  if(answered) return;
+  answered = true;
+  const q = questions[qi];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns[q.ans].classList.add('correct');
+  if(chosen !== q.ans) { btns[chosen].classList.add('wrong'); }
+  else { score++; }
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('q-feedback');
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (chosen===q.ans ? 'correct' : 'wrong');
+  fb.textContent = (chosen===q.ans ? '✓ Correct! ' : '✗ Incorrect. ') + q.exp;
+  document.getElementById('score-display').textContent = score + ' / ' + (currentQ+1);
+  document.getElementById('q-next-row').style.display = 'flex';
+}
+
+function nextQ() { currentQ++; loadQ(); }
+
+function showDone() {
+  document.getElementById('quiz-card').style.display = 'none';
+  document.getElementById('quiz-done').style.display = 'block';
+  const pct = Math.round((score/order.length)*100);
+  document.getElementById('final-score').textContent = score + ' / ' + order.length + '  (' + pct + '%)';
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('q-counter').textContent = 'Quiz complete!';
+}
+
+function restartQuiz() {
+  document.getElementById('quiz-done').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  startQuiz();
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  if(id==='quiz' && currentQ===0) startQuiz();
+}
+
+function setNav(id) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const map = {overview:0,'ch1a':1,'ch1b':2,'ch1c':3,'ch2a':4,'ch2b':5,quiz:6,formulas:7};
+  const btns = document.querySelectorAll('.nav-btn');
+  if(map[id]!==undefined) btns[map[id]].classList.add('active');
+}
+
+startQuiz();
+</script>
